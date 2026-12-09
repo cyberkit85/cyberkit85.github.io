@@ -14,6 +14,31 @@
   .terminal { margin-top: 36px; max-width: 520px; font: .92rem/1.7 var(--mono); padding: 18px 20px; color: var(--suave); }
   .terminal b { color: var(--texto); font-weight: 600; }
   .terminal .ok { color: #2e9d5b; }
+  .terminal .dev { color: #c98a00; }
+  .terminal a { color: inherit; }
+  .etiqueta--dev::before { background: #2e9d5b; }
+  .app__lista { margin: 0; padding-left: 1.1em; color: var(--suave); font-size: .95rem; }
+  .app__lista li { margin-bottom: .25em; }
+  .app__mais--off { color: var(--suave); font-weight: 600; }
+
+  /* Sugestões */
+  .sugestoes { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+  .formulario { padding: 28px; display: grid; gap: 18px; }
+  .campo { display: grid; gap: 6px; }
+  .campo label { font-weight: 600; font-size: .95rem; }
+  .campo small { color: var(--suave); font-size: .85rem; }
+  .campo input, .campo textarea, .campo select { font: inherit; color: var(--texto); background: var(--fundo); border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .campo textarea { min-height: 120px; resize: vertical; }
+  .campo input:focus, .campo textarea:focus, .campo select:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); }
+  .formulario .botao { justify-self: start; }
+  .formulario__nota { color: var(--suave); font-size: .88rem; margin: 0; }
+  .formulario__ok { display: none; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, #2e9d5b 14%, transparent); color: var(--texto); font-size: .95rem; }
+  .formulario__ok.visivel { display: block; }
+  .passos-ideia { counter-reset: ideia; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+  .passos-ideia li { counter-increment: ideia; display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--suave); }
+  .passos-ideia li::before { content: counter(ideia); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--destaque); color: #1b1a17; font: 700 .95rem var(--mono); }
+  .passos-ideia strong { color: var(--texto); display: block; }
+  @media (max-width: 860px) { .sugestoes { grid-template-columns: 1fr; } }
 
   .grelha-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 32px; }
   .app { padding: 24px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
@@ -38,7 +63,7 @@
     <nav class="nav" aria-label="Principal">
       <a href="#apps">Apps</a>
       <a href="#principios">Princípios</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#sugestoes">Sugerir uma app</a>
     </nav>
   </div>
 </header>
@@ -53,7 +78,8 @@
       <div class="cartao terminal" aria-hidden="true">
         <div>$ <b>cyberkit status</b></div>
         <div><span class="ok">●</span> conquistas-em-familia &nbsp;— em teste fechado</div>
-        <div>○ próxima app &nbsp;— a ser pensada…</div>
+        <div><span class="dev">◐</span> pocket-budget &nbsp;— em desenvolvimento</div>
+        <div>○ próxima app &nbsp;— <a href="#sugestoes">sugere tu</a></div>
       </div>
     </div>
   </section>
@@ -74,11 +100,28 @@
           <p>Tarefas, estrelas e prémios para crianças ganharem autonomia, em família.</p>
           <span class="app__mais">Conhecer a app →</span>
         </a>
-        <div class="cartao app app--vazia">
-          <div class="app__icone" aria-hidden="true">?</div>
-          <h3>Próxima app</h3>
-          <p>Ainda em ideia. Quando estiver pronta, aparece aqui.</p>
+        <div class="cartao app">
+          <div class="app__topo">
+            <img class="app__icone" src="assets/img/pocket-budget-192.png" alt="" width="60" height="60">
+            <div>
+              <h3>Pocket Budget</h3>
+              <span class="etiqueta etiqueta--dev">Em desenvolvimento</span>
+            </div>
+          </div>
+          <p>Orçamento pessoal simples, em euros, com os dados financeiros guardados só no telemóvel.</p>
+          <ul class="app__lista">
+            <li>Receitas, despesas e orçamentos mensais por categoria</li>
+            <li>Painel e análises para ver para onde vai o dinheiro</li>
+            <li>Leitura de recibos no próprio telemóvel (Pro)</li>
+          </ul>
+          <span class="app__mais app__mais--off">Em breve</span>
         </div>
+        <a class="cartao app app--vazia" href="#sugestoes">
+          <div class="app__icone" aria-hidden="true">+</div>
+          <h3>A tua ideia?</h3>
+          <p>Tens um problema do dia a dia que uma app podia resolver? Conta-me.</p>
+          <span class="app__mais">Sugerir uma app →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -106,6 +149,56 @@
       </div>
     </div>
   </section>
+
+  <section class="seccao seccao--alt" id="sugestoes">
+    <div class="contentor sugestoes">
+      <div>
+        <p class="sobretitulo">sugestões</p>
+        <h2>Que app gostavas que existisse?</h2>
+        <p class="lead">As melhores ideias vêm de problemas reais. Se há alguma coisa no teu dia a dia que
+          uma app simples podia resolver, conta-me.</p>
+        <ol class="passos-ideia">
+          <li><span><strong>Descreve o problema</strong>Mais do que a solução, interessa perceber o que te faz falta.</span></li>
+          <li><span><strong>Eu leio todas</strong>As ideias com mais pedidos e que fazem sentido entram na lista.</span></li>
+          <li><span><strong>Se avançar, aviso-te</strong>Se deixares o email, és dos primeiros a experimentar.</span></li>
+        </ol>
+      </div>
+
+      <form class="cartao formulario" id="form-sugestao" novalidate>
+        <div class="campo">
+          <label for="s-ideia">A tua ideia, numa frase *</label>
+          <input id="s-ideia" name="ideia" type="text" maxlength="120" required
+                 placeholder="Ex.: uma app para dividir as despesas da casa">
+        </div>
+        <div class="campo">
+          <label for="s-problema">Que problema resolve? *</label>
+          <textarea id="s-problema" name="problema" maxlength="1500" required
+                    placeholder="Como fazes isso hoje e o que te irrita nesse processo?"></textarea>
+        </div>
+        <div class="campo">
+          <label for="s-para">Para quem é?</label>
+          <select id="s-para" name="para">
+            <option>Para mim</option>
+            <option>Para a família</option>
+            <option>Para o trabalho</option>
+            <option>Para a escola</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="s-email">O teu email (opcional)</label>
+          <input id="s-email" name="email" type="email" maxlength="120" placeholder="para te avisar se a app avançar">
+          <small>Só o uso para responder a esta sugestão.</small>
+        </div>
+        <button class="botao botao--cheio" type="submit">Enviar sugestão</button>
+        <p class="formulario__nota">Ao carregar, abre a tua app de email com a mensagem pronta para
+          <a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a>; só tens de a enviar.
+          Nada é guardado neste site.</p>
+        <p class="formulario__ok" id="s-ok" role="status">Obrigado! Se a app de email não abriu, escreve diretamente
+          para <a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a>.</p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape" id="contacto">
@@ -121,5 +214,27 @@
     </ul>
   </div>
 </footer>
+
+<script>
+  // Sugestões: sem servidor nem base de dados; prepara um email para cyberkit@gmail.com.
+  document.getElementById('form-sugestao').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var ideia = f.ideia.value.trim(), problema = f.problema.value.trim();
+    f.ideia.setCustomValidity(ideia ? '' : 'Escreve a ideia numa frase.');
+    f.problema.setCustomValidity(problema ? '' : 'Conta-me que problema resolve.');
+    if (!f.reportValidity()) return;
+    var corpo = 'Ideia: ' + ideia + '\n\nProblema que resolve:\n' + problema +
+                '\n\nPara quem: ' + f.para.value +
+                (f.email.value.trim() ? '\nEmail para resposta: ' + f.email.value.trim() : '') +
+                '\n\n(enviado a partir de cyberkit85.github.io)';
+    location.href = 'mailto:cyberkit@gmail.com?subject=' + encodeURIComponent('Sugestão de app: ' + ideia) +
+                    '&body=' + encodeURIComponent(corpo);
+    document.getElementById('s-ok').classList.add('visivel');
+  });
+  ['ideia', 'problema'].forEach(function (n) {
+    document.getElementById('form-sugestao')[n].addEventListener('input', function () { this.setCustomValidity(''); });
+  });
+</script>
 </body>
 </html>
