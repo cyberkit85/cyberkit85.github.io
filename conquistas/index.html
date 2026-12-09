@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conquistas em Família</title>
+<meta name="description" content="Tarefas, estrelas e prémios para crianças ganharem autonomia, em família. App Android sem anúncios.">
+<meta property="og:title" content="Conquistas em Família">
+<meta property="og:description" content="Tarefas, estrelas e prémios para crianças ganharem autonomia, em família.">
+<meta property="og:image" content="https://cyberkit85.github.io/conquistas/img/partilha-1024x500.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3f51b5">
+<link rel="icon" href="img/icone-64.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  :root { --indigo: #3f51b5; --indigo-escuro: #283593; --estrela: #ffc107; }
+
+  /* Herói */
+  .heroi { position: relative; overflow: hidden; color: #fff; background:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff9 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 14%, #fff8 50%, transparent 51%),
+      radial-gradient(2px 2px at 64% 72%, #fff7 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 30% 84%, #fff6 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 58%, #fff8 50%, transparent 51%),
+      radial-gradient(1200px 500px at 85% -10%, #5c6bc0 0%, transparent 60%),
+      linear-gradient(160deg, var(--indigo) 0%, var(--indigo-escuro) 100%); }
+  .heroi .contentor { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 0; }
+  .heroi__texto { padding-bottom: 72px; }
+  .heroi__app { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .heroi__app img { width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 6px 20px #0004; }
+  .heroi__app span { font: 600 1.05rem/1.2 var(--titulos); }
+  .heroi h1 { color: #fff; }
+  .heroi h1 .estrela { color: var(--estrela); }
+  .heroi .lead { color: #e3e6ff; }
+  .heroi__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .botao--estrela { background: var(--estrela); color: #1b1a17; }
+  .botao--vidro { background: #ffffff1f; color: #fff; border-color: #ffffff40; }
+  .heroi__nota { margin-top: 16px; font-size: .9rem; color: #c5cae9; }
+  .heroi__telemoveis { position: relative; height: 560px; align-self: end; }
+  .heroi__telemoveis .telemovel { position: absolute; bottom: -60px; }
+  .heroi__telemoveis .telemovel:first-child { left: 8%; width: 250px; transform: rotate(-4deg); z-index: 2; }
+  .heroi__telemoveis .telemovel:last-child { right: 0; width: 220px; bottom: -110px; transform: rotate(6deg); opacity: .95; }
+
+  /* Moldura de telemóvel */
+  .telemovel { background: #0d0d10; border-radius: 34px; padding: 9px; box-shadow: 0 30px 60px -20px #0009, 0 0 0 1px #ffffff14 inset; }
+  .telemovel img { border-radius: 26px; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; }
+
+  /* Como funciona */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; counter-reset: passo; }
+  .passo { padding: 26px; }
+  .passo::before { counter-increment: passo; content: counter(passo); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--estrela); color: #1b1a17; font: 700 1.1rem var(--titulos); margin-bottom: 16px; }
+  .passo p { color: var(--suave); margin: 0; }
+
+  /* Vídeo */
+  .video { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
+  .video__moldura { width: min(300px, 100%); margin: 0 auto; }
+  .video__ecra { position: relative; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: #000; }
+  .video__ecra iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video__capa { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: #000; color: #fff; }
+  .video__capa img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: brightness(.35) blur(2px); border-radius: 0; aspect-ratio: auto; }
+  .video__play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; font-weight: 600; }
+  .video__play i { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--estrela); color: #1b1a17; font-style: normal; font-size: 1.7rem; padding-left: 5px; box-shadow: 0 10px 30px #0006; transition: transform .15s; }
+  .video__capa:hover i { transform: scale(1.06); }
+  .video__play small { font-weight: 400; opacity: .8; max-width: 16em; text-align: center; }
+  .video ul { padding-left: 1.1em; color: var(--suave); }
+  .video li { margin-bottom: .4em; }
+
+  /* Capturas */
+  .capturas { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 16px 28px; margin: 32px -16px 0; scrollbar-width: thin; }
+  .captura { flex: 0 0 230px; scroll-snap-align: center; margin: 0; }
+  .captura figcaption { margin-top: 14px; font-size: .95rem; color: var(--suave); text-align: center; }
+  .capturas__dica { font-size: .9rem; color: var(--suave); }
+
+  /* Funcionalidades */
+  .grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .grupo { padding: 28px; }
+  .grupo__emoji { font-size: 2rem; margin-bottom: 8px; }
+  .grupo ul { margin: 0; padding-left: 1.1em; color: var(--suave); }
+  .grupo li { margin-bottom: .5em; }
+  .grupo--plus { border: 2px solid var(--estrela); position: relative; }
+  .grupo--plus .etiqueta { position: absolute; top: -13px; right: 20px; background: var(--estrela); color: #1b1a17; border-color: var(--estrela); }
+  .grupo--plus .etiqueta::before { display: none; }
+
+  /* Privacidade */
+  .confianca { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+  .confianca div { padding: 22px; }
+  .confianca strong { display: block; font-family: var(--titulos); font-size: 1.05rem; margin-bottom: 6px; }
+  .confianca span { color: var(--suave); font-size: .95rem; }
+
+  /* Perguntas */
+  .perguntas { max-width: 760px; margin-top: 28px; }
+  .perguntas details { border-bottom: 1px solid var(--linha); padding: 6px 0; }
+  .perguntas summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .perguntas summary::-webkit-details-marker { display: none; }
+  .perguntas summary::after { content: "+"; font: 400 1.4rem/1 var(--mono); color: var(--acento); }
+  .perguntas details[open] summary::after { content: "–"; }
+  .perguntas details p { color: var(--suave); margin: 0 0 16px; }
+
+  /* Chamada final */
+  .final { text-align: center; color: #fff; background: linear-gradient(160deg, var(--indigo), var(--indigo-escuro)); border-radius: 28px; padding: 56px 24px; }
+  .final h2 { color: #fff; }
+  .final p { color: #e3e6ff; max-width: 34em; margin: 0 auto 24px; }
+
+  @media (max-width: 900px) {
+    .heroi .contentor { grid-template-columns: 1fr; padding-top: 48px; }
+    .heroi__texto { padding-bottom: 0; }
+    .heroi__telemoveis { height: 420px; }
+    .heroi__telemoveis .telemovel:first-child { left: 50%; width: 210px; transform: translateX(-75%) rotate(-4deg); }
+    .heroi__telemoveis .telemovel:last-child { right: 50%; width: 180px; transform: translateX(90%) rotate(6deg); }
+    .passos, .grupos { grid-template-columns: 1fr; }
+    .video { grid-template-columns: 1fr; gap: 32px; }
+    .confianca { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .confianca { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="contentor">
+    <a class="marca" href="../" aria-label="cyberkit, início">cyberkit<span class="cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Secções">
+      <a href="#video">Vídeo</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heroi">
+    <div class="contentor">
+      <div class="heroi__texto">
+        <div class="heroi__app">
+          <img src="img/icone-192.png" alt="" width="56" height="56">
+          <span>Conquistas em Família</span>
+        </div>
+        <h1>Cada tarefa feita é uma <span class="estrela">estrela</span> conquistada.</h1>
+        <p class="lead">Tarefas, estrelas e prémios para as crianças ganharem autonomia, com os pais a acompanhar,
+          sem gritos nem listas no frigorífico.</p>
+        <div class="heroi__acoes">
+          <a class="botao botao--estrela" href="#teste">Em breve na Google Play</a>
+          <a class="botao botao--vidro" href="#video">▶ Ver o vídeo (48 s)</a>
+        </div>
+        <p class="heroi__nota">Android · Grátis para uma criança · Sem anúncios</p>
+      </div>
+      <div class="heroi__telemoveis" aria-hidden="true">
+        <div class="telemovel"><img src="img/01-dia-crianca.jpg" alt="" width="540" height="1200"></div>
+        <div class="telemovel"><img src="img/02-faisca.jpg" alt="" width="540" height="1200"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao">
+    <div class="contentor">
+      <p class="sobretitulo">como funciona</p>
+      <h2>Simples para a criança, leve para os pais</h2>
+      <div class="passos">
+        <div class="cartao passo">
+          <h3>Os pais combinam as tarefas</h3>
+          <p>Escolhem as responsabilidades da semana, já adaptadas à idade, e os prémios que se podem ganhar.</p>
+        </div>
+        <div class="cartao passo">
+          <h3>A criança marca o que fez</h3>
+          <p>No telemóvel dos pais, com o seu PIN, ou no seu próprio telemóvel, sem precisar de conta nem email.</p>
+        </div>
+        <div class="cartao passo">
+          <h3>As estrelas viram prémios</h3>
+          <p>Os pais validam com um toque. As estrelas sobem de nível, o Faísca cresce e os prémios ficam mais perto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao seccao--alt" id="video">
+    <div class="contentor video">
+      <div class="video__moldura telemovel">
+        <div class="video__ecra" id="video-ecra">
+          <button class="video__capa" type="button" id="video-botao" aria-label="Ver o vídeo de demonstração (abre o leitor do YouTube)">
+            <img src="img/04-validar.jpg" alt="" width="540" height="1200">
+            <span class="video__play"><i aria-hidden="true">▶</i>Ver o vídeo
+              <small>Ao carregar, o vídeo é carregado do YouTube.</small></span>
+          </button>
+        </div>
+      </div>
+      <div>
+        <p class="sobretitulo">vídeo</p>
+        <h2>Vê a app a funcionar</h2>
+        <p class="lead">Em menos de um minuto: o dia da criança, a validação pelos pais e a partilha de localização
+          da Família+.</p>
+        <ul>
+          <li>A criança marca as tarefas e vê o objetivo a aproximar-se.</li>
+          <li>Os pais validam: <em>sozinho</em>, <em>com lembretes</em> ou <em>não fez</em>.</li>
+          <li>A localização só se liga no telemóvel da criança, com aviso sempre visível.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao" id="capturas">
+    <div class="contentor">
+      <p class="sobretitulo">capturas</p>
+      <h2>Um olhar por dentro</h2>
+      <p class="capturas__dica">Desliza para o lado para ver mais →</p>
+      <div class="capturas" tabindex="0" aria-label="Capturas de ecrã da app">
+        <figure class="captura"><div class="telemovel"><img src="img/01-dia-crianca.jpg" alt="Ecrã do dia da criança com o objetivo, as estrelas e a lista de tarefas" width="540" height="1200" loading="lazy"></div><figcaption>O dia da criança, com o objetivo à vista</figcaption></figure>
+        <figure class="captura"><div class="telemovel"><img src="img/02-faisca.jpg" alt="O companheiro Faísca, uma estrela com boné e cachecol, e as medalhas para ganhar acessórios" width="540" height="1200" loading="lazy"></div><figcaption>O Faísca cresce com a autonomia</figcaption></figure>
+        <figure class="captura"><div class="telemovel"><img src="img/03-premios.jpg" alt="Lista de prémios com as estrelas necessárias" width="540" height="1200" loading="lazy"></div><figcaption>Prémios combinados em família</figcaption></figure>
+        <figure class="captura"><div class="telemovel"><img src="img/04-validar.jpg" alt="Área dos pais a validar tarefas: sozinho, com lembretes ou não fez" width="540" height="1200" loading="lazy"></div><figcaption>Os pais validam com um toque</figcaption></figure>
+        <figure class="captura"><div class="telemovel"><img src="img/05-semana.jpg" alt="Resumo da semana com as estrelas de cada dia" width="540" height="1200" loading="lazy"></div><figcaption>A semana num relance</figcaption></figure>
+        <figure class="captura"><div class="telemovel"><img src="img/06-agenda.jpg" alt="Agenda escolar com testes e trabalhos de casa" width="540" height="1200" loading="lazy"></div><figcaption>Agenda escolar e testes</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao seccao--alt" id="funcionalidades">
+    <div class="contentor">
+      <p class="sobretitulo">funcionalidades</p>
+      <h2>Tudo o que a família precisa</h2>
+      <div class="grupos">
+        <div class="cartao grupo">
+          <div class="grupo__emoji" aria-hidden="true">🧒</div>
+          <h3>Para as crianças</h3>
+          <ul>
+            <li>Lista do dia com tarefas pessoais e escolares, adaptadas à idade (4 a 17 anos)</li>
+            <li>Estrelas, níveis e um objetivo à vista</li>
+            <li>O Faísca, um companheiro que nasce de um ovo e cresce</li>
+            <li>Agenda escolar e horário das aulas</li>
+            <li>Elogios enviados pelos pais</li>
+          </ul>
+        </div>
+        <div class="cartao grupo">
+          <div class="grupo__emoji" aria-hidden="true">👨‍👩‍👧</div>
+          <h3>Para os pais</h3>
+          <ul>
+            <li>Validação rápida e resumo da semana</li>
+            <li>Prémios por estrelas ou por metas atingidas</li>
+            <li>Acordo familiar e revisão semanal ao domingo</li>
+            <li>Vários adultos na mesma família</li>
+            <li>Área dos pais protegida por PIN</li>
+          </ul>
+        </div>
+        <div class="cartao grupo grupo--plus">
+          <span class="etiqueta">Opcional</span>
+          <div class="grupo__emoji" aria-hidden="true">⭐</div>
+          <h3>Família+</h3>
+          <ul>
+            <li>Várias crianças, cada uma com o seu percurso</li>
+            <li>Localização e percurso dos últimos 7 dias</li>
+            <li>Estatísticas e relatórios em PDF</li>
+            <li>Consequências e registo de ocorrências</li>
+            <li>Avisos aos pais e fotos como prova</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao">
+    <div class="contentor">
+      <p class="sobretitulo">privacidade</p>
+      <h2>Os dados da família são da família</h2>
+      <div class="confianca">
+        <div class="cartao"><strong>Sem anúncios</strong><span>Nem agora, nem depois.</span></div>
+        <div class="cartao"><strong>Sem partilhas</strong><span>Os dados só são vistos por quem está na família.</span></div>
+        <div class="cartao"><strong>Crianças sem conta</strong><span>Entram com um código, sem email.</span></div>
+        <div class="cartao"><strong>Apagar é fácil</strong><span>A conta e os dados apagam-se dentro da app.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao seccao--alt" id="perguntas">
+    <div class="contentor">
+      <p class="sobretitulo">perguntas</p>
+      <h2>Perguntas frequentes</h2>
+      <div class="perguntas">
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>A app é gratuita para acompanhar uma criança. A Família+ é uma subscrição opcional, mensal ou anual,
+            que acrescenta mais crianças, localização, estatísticas e outras funcionalidades. O preço aparece na app
+            e na Google Play antes de comprares, e cancelas quando quiseres na Google Play.</p>
+        </details>
+        <details>
+          <summary>A criança precisa de telemóvel?</summary>
+          <p>Não. Pode usar a app no telemóvel dos pais, com o seu perfil e PIN. Se tiver telemóvel, liga-o à
+            família com um código de uso único, sem conta nem email.</p>
+        </details>
+        <details>
+          <summary>Como funciona a localização?</summary>
+          <p>É uma funcionalidade da Família+. Só um adulto a pode ligar, no telemóvel da criança, e enquanto está
+            ligada a criança vê sempre uma notificação. Os pais veem onde ela está e o percurso dos últimos 7 dias.</p>
+        </details>
+        <details>
+          <summary>Vários adultos podem usar a mesma família?</summary>
+          <p>Sim. Cada adulto entra com a sua conta Google e um convite, e todos veem e validam as mesmas crianças.</p>
+        </details>
+        <details>
+          <summary>Como apago a conta e os dados?</summary>
+          <p>Dentro da app, na área dos pais, ou como explicado em <a href="eliminar-conta.html">Apagar a conta e os
+            dados</a>. Se tiveres a Família+, cancela-a também na Google Play.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao" id="teste">
+    <div class="contentor">
+      <div class="final">
+        <h2>Está quase a chegar à Google Play</h2>
+        <p>A app está em teste fechado. Queres experimentar antes de toda a gente? Escreve-nos e enviamos o convite.</p>
+        <a class="botao botao--estrela" href="mailto:cyberkit@gmail.com?subject=Quero%20testar%20o%20Conquistas%20em%20Fam%C3%ADlia">Quero testar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contentor">
+    <div>
+      <strong>Conquistas em Família</strong> · uma app de <a href="../">cyberkit</a>
+      <p style="margin:.6em 0 0">Contacto: <a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a></p>
+    </div>
+    <ul>
+      <li><a href="privacidade.html">Política de privacidade</a></li>
+      <li><a href="termos.html">Termos de utilização</a></li>
+      <li><a href="eliminar-conta.html">Apagar a conta e os dados</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // O leitor do YouTube só é carregado quando a pessoa carrega no botão (sem pedidos ao YouTube antes disso).
+  document.getElementById('video-botao').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/ejFrhO1AmU0?autoplay=1&rel=0&playsinline=1';
+    f.title = 'Conquistas em Família — demonstração';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    var ecra = document.getElementById('video-ecra');
+    ecra.innerHTML = '';
+    ecra.appendChild(f);
+  });
+</script>
+</body>
+</html>
