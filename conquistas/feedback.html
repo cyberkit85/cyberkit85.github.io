@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinião dos testadores · Conquistas em Família</title>
+<meta name="description" content="Conta como está a correr o teste da Conquistas em Família.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3f51b5">
+<link rel="icon" href="img/icone-64.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  :root { --indigo: #3f51b5; --estrela: #ffc107; }
+
+  .cabeca { background: var(--indigo); color: #fff; padding: 56px 0 44px; }
+  .cabeca .sobretitulo { color: #ffe082; }
+  .cabeca h1 { margin: 0 0 12px; max-width: 18ch; }
+  .cabeca .lead { color: #e8eaf6; max-width: 60ch; margin: 0; }
+  .cabeca__topo { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .cabeca__topo img { width: 52px; height: 52px; border-radius: 14px; }
+  .cabeca__topo span { font-weight: 600; }
+
+  .grelha { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: start; }
+  @media (max-width: 860px) { .grelha { grid-template-columns: 1fr; } }
+
+  .formulario { padding: 28px; display: grid; gap: 22px; }
+  .campo { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .campo > label, .campo > legend { font-weight: 600; font-size: .98rem; padding: 0; }
+  .campo small { color: var(--suave); font-size: .86rem; }
+  .campo input[type=text], .campo input[type=email], .campo textarea, .campo select {
+    font: inherit; color: var(--texto); background: var(--fundo); border: 1.5px solid var(--linha);
+    border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .campo textarea { min-height: 104px; resize: vertical; }
+  .campo input:focus-visible, .campo textarea:focus-visible, .campo select:focus-visible {
+    outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .duas { grid-template-columns: 1fr; } }
+
+  /* Estrelas: inputs radio por ordem inversa para o realce funcionar só com CSS */
+  .estrelas { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+  .estrelas input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .estrelas label { font-size: 2.2rem; line-height: 1; cursor: pointer; color: color-mix(in srgb, var(--suave) 45%, transparent);
+    transition: transform .1s ease, color .1s ease; padding: 2px; border-radius: 8px; }
+  .estrelas label:hover, .estrelas label:hover ~ label,
+  .estrelas input:checked ~ label { color: var(--estrela); }
+  .estrelas label:hover { transform: scale(1.12); }
+  .estrelas input:focus-visible + label { outline: 3px solid color-mix(in srgb, var(--acento) 40%, transparent); }
+  .estrelas__texto { color: var(--suave); font-size: .9rem; min-height: 1.3em; }
+
+  .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opcoes label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid var(--linha);
+    border-radius: 999px; cursor: pointer; font-size: .93rem; user-select: none; background: var(--fundo); }
+  .opcoes input { accent-color: var(--indigo); margin: 0; }
+  .opcoes label:has(input:checked) { border-color: var(--indigo); background: color-mix(in srgb, var(--indigo) 10%, var(--fundo)); }
+
+  .formulario .botao { justify-self: start; }
+  .formulario__nota { color: var(--suave); font-size: .88rem; margin: 0; }
+  .formulario__ok { display: none; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, #2e9d5b 14%, transparent); font-size: .95rem; }
+  .formulario__ok.visivel { display: block; }
+
+  .lado { display: grid; gap: 20px; }
+  .lado .cartao { padding: 22px; }
+  .lado h3 { margin: 0 0 10px; font-size: 1.05rem; }
+  .lado ul, .lado ol { margin: 0; padding-left: 1.2em; color: var(--suave); display: grid; gap: 6px; }
+  .lado p { color: var(--suave); margin: 0; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="contentor">
+    <a class="marca" href="../" aria-label="cyberkit, início">cyberkit<span class="cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Secções">
+      <a href="./">A app</a>
+      <a href="manual/">Manual</a>
+      <a href="#formulario">Dar opinião</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="cabeca">
+    <div class="contentor">
+      <div class="cabeca__topo">
+        <img src="img/icone-192.png" alt="" width="52" height="52">
+        <span>Conquistas em Família · teste fechado</span>
+      </div>
+      <p class="sobretitulo">para testadores</p>
+      <h1>Como está a correr?</h1>
+      <p class="lead">Obrigado por testares a app! A tua opinião decide o que muda antes de a app chegar a toda a gente.
+        Responde ao que quiseres: até uma frase ajuda.</p>
+    </div>
+  </section>
+
+  <section class="seccao">
+    <div class="contentor grelha">
+      <form class="cartao formulario" id="formulario" novalidate>
+        <fieldset class="campo">
+          <legend>No geral, o que achas da app?</legend>
+          <div class="estrelas" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+            <input type="radio" name="nota" id="n5" value="5"><label for="n5" title="Adoro">★</label>
+            <input type="radio" name="nota" id="n4" value="4"><label for="n4" title="Gosto">★</label>
+            <input type="radio" name="nota" id="n3" value="3"><label for="n3" title="Razoável">★</label>
+            <input type="radio" name="nota" id="n2" value="2"><label for="n2" title="Pouco útil">★</label>
+            <input type="radio" name="nota" id="n1" value="1"><label for="n1" title="Não gosto">★</label>
+          </div>
+          <span class="estrelas__texto" id="nota-texto" aria-live="polite"></span>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend>O que já experimentaste?</legend>
+          <div class="opcoes">
+            <label><input type="checkbox" name="usou" value="Criar crianças e tarefas"> Crianças e tarefas</label>
+            <label><input type="checkbox" name="usou" value="Estrelas e prémios"> Estrelas e prémios</label>
+            <label><input type="checkbox" name="usou" value="Rotinas"> Rotinas</label>
+            <label><input type="checkbox" name="usou" value="Agenda"> Agenda</label>
+            <label><input type="checkbox" name="usou" value="Conquistas"> Conquistas</label>
+            <label><input type="checkbox" name="usou" value="Companheiro"> Companheiro</label>
+            <label><input type="checkbox" name="usou" value="Segundo adulto na família"> Segundo adulto</label>
+            <label><input type="checkbox" name="usou" value="Telemóvel da criança"> Telemóvel da criança</label>
+            <label><input type="checkbox" name="usou" value="Família+"> Família+</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="gostou">O que gostaste mais?</label>
+          <textarea id="gostou" name="gostou" placeholder="Ex.: as crianças adoram ver as estrelas a subir"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="problemas">Algo correu mal ou foi confuso?</label>
+          <small>Se a app falhou, diz o que estavas a fazer. Depois podes juntar uma captura de ecrã ao email.</small>
+          <textarea id="problemas" name="problemas" placeholder="Ex.: ao marcar a tarefa como feita, a app fechou"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="ideias">O que mudavas ou acrescentavas?</label>
+          <textarea id="ideias" name="ideias" placeholder="Ex.: lembrete à noite para os pais validarem as tarefas"></textarea>
+        </div>
+
+        <div class="duas">
+          <div class="campo">
+            <label for="idades">Idade das crianças</label>
+            <select id="idades" name="idades">
+              <option value="">Prefiro não dizer</option>
+              <option>Menos de 5 anos</option>
+              <option>5 a 8 anos</option>
+              <option>9 a 12 anos</option>
+              <option>Mais de 12 anos</option>
+              <option>Idades variadas</option>
+              <option>Não tenho crianças em casa</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="voltar">Continuarias a usar a app?</label>
+            <select id="voltar" name="voltar">
+              <option value="">—</option>
+              <option>Sim, de certeza</option>
+              <option>Talvez</option>
+              <option>Provavelmente não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="duas">
+          <div class="campo">
+            <label for="telemovel">Telemóvel</label>
+            <input type="text" id="telemovel" name="telemovel" placeholder="Ex.: Samsung A54" autocomplete="off">
+            <small id="android-detetado"></small>
+          </div>
+          <div class="campo">
+            <label for="nome">O teu nome <small>(opcional)</small></label>
+            <input type="text" id="nome" name="nome" autocomplete="given-name">
+          </div>
+        </div>
+
+        <button class="botao botao--cheio" type="submit" id="enviar">Enviar opinião</button>
+        <p class="formulario__nota">A resposta fica guardada só para mim, para melhorar a app. Não precisas de conta nem
+          de email. Queres mandar capturas de ecrã? <a href="#" id="por-email">Envia por email</a>.</p>
+        <p class="formulario__ok" id="ok" role="status" tabindex="-1"></p>
+      </form>
+
+      <aside class="lado">
+        <div class="cartao">
+          <h3>Para o teste contar</h3>
+          <ul>
+            <li>Mantém a app instalada até ao fim do teste (14 dias).</li>
+            <li>Não saias do programa de testes.</li>
+            <li>Abre a app de vez em quando, mesmo que seja só para espreitar.</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3>Encontraste um erro?</h3>
+          <ol>
+            <li>Tira uma captura de ecrã, se puderes.</li>
+            <li>Conta aqui o que estavas a fazer.</li>
+            <li>Junta a captura ao email que se abre.</li>
+          </ol>
+        </div>
+        <div class="cartao">
+          <h3>Ainda não instalaste?</h3>
+          <p>Abre o <a href="https://play.google.com/apps/testing/pt.conquistas.familia">link do teste</a> com a conta
+            Google que me deste, carrega em «Tornar-me testador» e instala pela Google Play. Entra na app com essa conta
+            Google.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contentor">
+    <div>
+      <strong>Conquistas em Família</strong> · uma app de <a href="../">cyberkit</a>
+      <p style="margin:.6em 0 0">Contacto: <a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a></p>
+    </div>
+    <ul>
+      <li><a href="privacidade.html">Política de privacidade</a></li>
+      <li><a href="termos.html">Termos de utilização</a></li>
+      <li><a href="eliminar-conta.html">Apagar a conta e os dados</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nomes = { 1: 'Não gosto', 2: 'Pouco útil', 3: 'Razoável', 4: 'Gosto', 5: 'Adoro' };
+    var texto = document.getElementById('nota-texto');
+    document.querySelectorAll('input[name=nota]').forEach(function (r) {
+      r.addEventListener('change', function () { texto.textContent = r.value + ' de 5 · ' + nomes[r.value]; });
+    });
+
+    // Versão do Android, só para juntar à resposta (nada é enviado sem a pessoa carregar em Enviar).
+    var m = navigator.userAgent.match(/Android\s([\d.]+)/);
+    var android = m ? 'Android ' + m[1] : '';
+    if (android) document.getElementById('android-detetado').textContent = 'Detetado: ' + android;
+
+    // Gravação no Cloud Firestore (projeto da app) pela API REST. A chave é a "Browser key" do Firebase, pública por
+    // natureza e restrita a este site; as regras só deixam criar documentos em /opinioes, nunca ler.
+    var PROJETO = 'conquistas-em-familia';
+    var CHAVE = 'AIzaSyAy4p3q3IVsUd0R16bpWtm4gdJwyWSomqE';
+    var f = document.getElementById('formulario');
+    var ok = document.getElementById('ok');
+    var botao = document.getElementById('enviar');
+    var v = function (n) { return f[n].value.trim(); };
+
+    function recolher() {
+      return {
+        nota: (f.querySelector('input[name=nota]:checked') || {}).value,
+        usou: Array.prototype.map.call(f.querySelectorAll('input[name=usou]:checked'), function (c) { return c.value; })
+      };
+    }
+
+    function valido(r) {
+      if (r.nota || v('gostou') || v('problemas') || v('ideias')) return true;
+      f.gostou.setCustomValidity('Dá uma nota ou escreve pelo menos uma frase.');
+      f.gostou.reportValidity();
+      f.gostou.addEventListener('input', function () { f.gostou.setCustomValidity(''); }, { once: true });
+      return false;
+    }
+
+    function idAleatorio() {
+      var a = new Uint8Array(15); crypto.getRandomValues(a);
+      return Array.prototype.map.call(a, function (b) { return 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[b % 62]; }).join('');
+    }
+
+    function gravar(r) {
+      var campos = { origem: { stringValue: 'site' } };
+      if (r.nota) campos.nota = { integerValue: String(r.nota) };
+      if (r.usou.length) campos.usou = { arrayValue: { values: r.usou.map(function (s) { return { stringValue: s }; }) } };
+      ['gostou', 'problemas', 'ideias', 'idades', 'voltar', 'nome'].forEach(function (n) {
+        if (v(n)) campos[n] = { stringValue: v(n) };
+      });
+      var tel = [v('telemovel'), android].filter(Boolean).join(' · ');
+      if (tel) campos.telemovel = { stringValue: tel.slice(0, 120) };
+      var base = 'projects/' + PROJETO + '/databases/(default)/documents';
+      return fetch('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + CHAVE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{
+          update: { name: base + '/opinioes/' + idAleatorio(), fields: campos },
+          currentDocument: { exists: false },
+          updateTransforms: [{ fieldPath: 'criadoEm', setToServerValue: 'REQUEST_TIME' }]
+        }] })
+      }).then(function (resp) { if (!resp.ok) throw new Error('HTTP ' + resp.status); });
+    }
+
+    function mostrar(html) { ok.innerHTML = html; ok.classList.add('visivel'); ok.focus(); }
+
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = recolher();
+      if (!valido(r)) return;
+      botao.disabled = true; botao.textContent = 'A enviar…';
+      gravar(r).then(function () {
+        f.reset(); texto.textContent = '';
+        botao.textContent = 'Enviado ✓';
+        mostrar('Obrigado! A tua opinião ficou registada. Se quiseres acrescentar algo mais tarde, podes enviar outra vez.');
+        setTimeout(function () { botao.disabled = false; botao.textContent = 'Enviar outra opinião'; }, 2500);
+      }).catch(function () {
+        botao.disabled = false; botao.textContent = 'Enviar opinião';
+        mostrar('Não consegui guardar a resposta (sem internet?). <a href="#" id="tentar-email">Envia por email</a> — já fica tudo escrito.');
+        document.getElementById('tentar-email').addEventListener('click', function (ev) { ev.preventDefault(); porEmail(); });
+      });
+    });
+
+    document.getElementById('por-email').addEventListener('click', function (e) { e.preventDefault(); porEmail(); });
+
+    function porEmail() {
+      var r = recolher(), nota = r.nota, usou = r.usou;
+      if (!valido(r)) return;
+      var linhas = [];
+      if (nota) linhas.push('Nota: ' + nota + '/5 (' + nomes[nota] + ')');
+      if (usou.length) linhas.push('Experimentei: ' + usou.join(', '));
+      if (v('gostou')) linhas.push('', 'O que gostei mais:', v('gostou'));
+      if (v('problemas')) linhas.push('', 'O que correu mal ou foi confuso:', v('problemas'));
+      if (v('ideias')) linhas.push('', 'O que mudava ou acrescentava:', v('ideias'));
+      linhas.push('');
+      if (v('idades')) linhas.push('Idade das crianças: ' + v('idades'));
+      if (v('voltar')) linhas.push('Continuaria a usar: ' + v('voltar'));
+      if (v('telemovel') || android) linhas.push('Telemóvel: ' + [v('telemovel'), android].filter(Boolean).join(' · '));
+      if (v('nome')) linhas.push('Nome: ' + v('nome'));
+      linhas.push('', '(enviado a partir da página de opinião dos testadores)');
+      var assunto = 'Opinião do teste: Conquistas em Família' + (nota ? ' (' + nota + '/5)' : '');
+      location.href = 'mailto:cyberkit@gmail.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(linhas.join('\n'));
+      mostrar('Abriu-se a tua app de email com tudo escrito: junta as capturas e envia. Se não abriu, escreve para ' +
+        '<a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a>.');
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conquistas em Família — Manual de utilizador</title>
+<meta name="description" content="Manual da app Conquistas em Família: tarefas, rotinas, prémios, agenda e Família+, com capturas de ecrã e vídeos.">
+<meta name="theme-color" content="#3f51b5">
+<link rel="icon" href="../img/icone-64.png">
+<link rel="apple-touch-icon" href="../img/icone-192.png">
+<style>
+  :root { --azul:#3f51b5; --amarelo:#ffe08a; --rosa:#fde2e8; --cinza:#f4f1f8; --texto:#1d1b20; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color:var(--texto); line-height:1.55; background:#fff; }
+  header.capa { background: linear-gradient(135deg, #3f51b5, #6f7fe0); color:#fff; padding:56px 24px 44px; text-align:center; }
+  header.capa h1 { margin:0 0 8px; font-size:2.4rem; }
+  header.capa p { margin:0; font-size:1.15rem; opacity:.95; }
+  main { max-width: 1020px; margin: 0 auto; padding: 8px 24px 64px; }
+  nav.indice { background:var(--cinza); border-radius:16px; padding:18px 26px; margin:28px 0; }
+  nav.indice ol { margin:6px 0 0; padding-left:22px; columns:2; column-gap:40px; }
+  nav.indice a { color:var(--azul); text-decoration:none; }
+  h2 { color:var(--azul); border-bottom:3px solid var(--amarelo); padding-bottom:6px; margin-top:56px; font-size:1.7rem; }
+  h3 { margin-top:34px; font-size:1.25rem; }
+  .galeria { display:flex; flex-wrap:wrap; gap:18px; margin:16px 0 8px; }
+  figure { margin:0; width:230px; }
+  figure img { width:100%; border-radius:18px; border:1px solid #ddd; box-shadow:0 2px 8px rgba(0,0,0,.08); display:block; }
+  figure.largo { width:320px; }
+  figcaption { font-size:.86rem; color:#555; margin-top:6px; text-align:center; }
+  .nota { background:var(--cinza); border-left:5px solid var(--azul); border-radius:10px; padding:12px 16px; margin:16px 0; }
+  .plus { display:inline-block; background:var(--amarelo); color:#5a4300; font-weight:600; font-size:.78rem; padding:2px 9px; border-radius:999px; vertical-align:middle; margin-left:6px; white-space:nowrap; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:.95rem; }
+  th, td { border:1px solid #ddd; padding:9px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--cinza); }
+  td.sim { text-align:center; font-weight:600; color:#1b7f3b; }
+  td.nao { text-align:center; color:#999; }
+  .videos { display:flex; flex-wrap:wrap; gap:28px; margin:18px 0; }
+  .videos figure { width:300px; }
+  video { width:100%; border-radius:18px; border:1px solid #ddd; background:#000; }
+  ul.passos li { margin-bottom:4px; }
+  .barra { background:#2f3d99; color:#fff; font-size:.92rem; padding:10px 24px; display:flex; flex-wrap:wrap; gap:6px 22px; justify-content:center; }
+  .barra a { color:#fff; text-decoration:none; opacity:.92; }
+  .barra a:hover { opacity:1; text-decoration:underline; }
+  @media print { .barra { display:none; } }
+  @media (max-width:600px) {
+    main { padding:8px 16px 48px; }
+    header.capa { padding:40px 18px 32px; }
+    header.capa h1 { font-size:1.9rem; }
+    nav.indice ol { columns:1; }
+    .galeria { gap:12px; }
+    figure { width:calc(50% - 6px); }
+    figure.largo, .videos figure { width:100%; }
+    table { font-size:.85rem; }
+    th, td { padding:7px 8px; }
+  }
+  footer { text-align:center; color:#777; font-size:.85rem; padding:30px 0 10px; }
+  @media print {
+    header.capa { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    h2 { page-break-before: always; }
+    figure { page-break-inside: avoid; }
+    .videos video { display:none; }
+    .videos figure::after { content: "Vídeo disponível no manual online: cyberkit85.github.io/conquistas/manual"; font-size:.85rem; color:#555; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="barra" aria-label="Site">
+  <a href="../">← Conquistas em Família</a>
+  <a href="../feedback.html">Dar opinião</a>
+  <a href="exemplo-relatorio-sofia.pdf">Exemplo de relatório (PDF)</a>
+  <a href="mailto:cyberkit@gmail.com">Contacto</a>
+</nav>
+
+<header class="capa">
+  <h1>⭐ Conquistas em Família</h1>
+  <p>Manual de utilizador — mais responsabilidade, mais autonomia e mais confiança</p>
+</header>
+
+<main>
+
+<nav class="indice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#como-funciona">Como funciona a app</a></li>
+    <li><a href="#comecar">Começar: perfis e PIN</a></li>
+    <li><a href="#crianca-hoje">Área da criança — Hoje</a></li>
+    <li><a href="#crianca-rotinas">Rotinas com temporizador</a></li>
+    <li><a href="#crianca-companheiro">O companheiro Faísca e os níveis</a></li>
+    <li><a href="#horario">Horário escolar</a></li>
+    <li><a href="#agenda">Agenda escolar</a></li>
+    <li><a href="#crianca-premios">Prémios, mealheiro e medalhas</a></li>
+    <li><a href="#combinados">Combinados: acordo, ecrãs e estrelas</a></li>
+    <li><a href="#pais-validar">Área dos pais — Validar</a></li>
+    <li><a href="#pais-semana">Semana e Revisão de domingo</a></li>
+    <li><a href="#pais-premios">Gerir prémios e pedidos</a></li>
+    <li><a href="#pais-combinados">Gerir os combinados e assinar o acordo</a></li>
+    <li><a href="#pais-config">Menu dos pais: crianças, tarefas e definições</a></li>
+    <li><a href="#familia-mais">Família+: o que inclui</a></li>
+    <li><a href="#videos">Vídeos de demonstração</a></li>
+    <li><a href="#perguntas">Perguntas frequentes</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="como-funciona">1. Como funciona a app</h2>
+<p>A <strong>Conquistas em Família</strong> ajuda as crianças a ganhar autonomia nas responsabilidades do dia a dia: em casa, na escola e na organização pessoal. O ciclo é simples:</p>
+<ol class="passos">
+  <li><strong>A criança vê as tarefas do dia</strong> e marca as que fez («Fiz! ✋»).</li>
+  <li><strong>Os pais validam</strong> cada tarefa: <em>⭐ Sozinho</em>, <em>🔁 Lembretes</em> ou <em>✖ Não fez</em>.</li>
+  <li><strong>As tarefas feitas sozinho dão estrelas.</strong> As estrelas contam para o nível da semana (🥉 Bronze, 🥈 Prata, 🥇 Ouro, 💎 Diamante) e vão para o mealheiro.</li>
+  <li><strong>Com as estrelas do mealheiro, a criança pede prémios</strong>, que os pais aprovam.</li>
+  <li><strong>Ao domingo, a família faz a revisão da semana</strong> em conjunto e combina um desafio para a semana seguinte.</li>
+</ol>
+<div class="nota">A ideia central: só ganha estrela o que a criança faz <strong>sem precisar de ser lembrada</strong>. O que é feito com lembretes conta como feito, mas não dá estrela (os pais podem mudar esta regra em <em>Combinados › Estrelas</em>).</div>
+<p>As funcionalidades marcadas com <span class="plus">Família+</span> fazem parte da subscrição. Estão todas reunidas no <a href="#familia-mais">capítulo 15</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="comecar">2. Começar: perfis e PIN</h2>
+<p>Ao abrir a app aparece o ecrã <strong>«Quem és tu?»</strong>, com um perfil para cada criança e um perfil <strong>Pais</strong>. Cada perfil está protegido por um PIN de 4 algarismos: a criança não entra na área dos pais, e os irmãos não entram na área uns dos outros.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/01-quem-es-tu.png" alt="Ecrã Quem és tu?"><figcaption>Escolher o perfil</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/02-pin-crianca.png" alt="Pedido de PIN"><figcaption>Entrar com o PIN</figcaption></figure>
+</div>
+<ul>
+  <li>Para mudar de perfil, toque em <strong>Trocar</strong> (área da criança) ou em <strong>Perfis</strong> (área dos pais).</li>
+  <li>A criança pode mudar o seu PIN no ícone 🔑, se souber o PIN atual. Se se esquecer, os pais definem um novo em <em>⋮ › Editar [nome]</em>.</li>
+  <li>Na primeira utilização, um adulto entra com a sua conta e cria a família. Ao adicionar uma criança escolhe-se o nome, menino ou menina, a idade e o avatar. A app sugere tarefas, prémios e um acordo adequados à idade, e tudo pode ser alterado depois.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="crianca-hoje">3. Área da criança — Hoje</h2>
+<p>O separador <strong>Hoje</strong> é o ecrã principal da criança. De cima para baixo mostra:</p>
+<ul>
+  <li>a data e a frase da família;</li>
+  <li>o companheiro <strong>Faísca</strong> e o seu crescimento;</li>
+  <li>os botões das <strong>rotinas</strong> do momento (ex.: «🌙 Rotina da noite · 2 tarefas»);</li>
+  <li>as mensagens dos pais (<strong>elogios</strong>) e o <strong>desafio da semana</strong>;</li>
+  <li>o resumo <strong>Esta semana</strong>: estrelas ganhas e o que falta para o nível seguinte;</li>
+  <li>o horário de hoje e o de amanhã, o que está na agenda e <strong>o meu objetivo</strong> (o prémio escolhido);</li>
+  <li>a lista de tarefas do dia, por categoria.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/04-crianca-hoje.png" alt="Ecrã Hoje"><figcaption>Ecrã Hoje</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/04b-crianca-elogio-desafio.png" alt="Elogio e desafio"><figcaption>Elogio dos pais e desafio da semana</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/04c-crianca-tarefas.png" alt="Lista de tarefas"><figcaption>Tarefas do dia com «Fiz! ✋» e passos</figcaption></figure>
+</div>
+<h3>Marcar uma tarefa</h3>
+<ul>
+  <li>Toque em <strong>Fiz! ✋</strong>. A tarefa fica à espera de validação pelos pais.</li>
+  <li>Algumas tarefas estão divididas em <strong>passos</strong> (ex.: «Livros e cadernos», «Estojo e material»), que a criança vai marcando.</li>
+  <li>Depois de validada, a tarefa mostra o resultado: <em>⭐ +1</em> quando foi feita sozinho, ou <em>🔁 Feito</em> quando precisou de lembretes.</li>
+  <li>O 🔥 indica a <strong>sequência</strong>: quantas vezes seguidas a tarefa foi feita sozinho.</li>
+  <li>Com a <span class="plus">Família+</span> aparece também <strong>📷 Juntar uma foto</strong> (ver <a href="#familia-mais">Família+</a>).</li>
+</ul>
+<div class="nota">O ícone 🔇/🔊 no topo liga ou desliga o som da app. Nas rotinas, o botão <strong>🔊 Ouvir</strong> lê a tarefa em voz alta, o que é útil para os mais novos.</div>
+
+<!-- ============================================================ -->
+<h2 id="crianca-rotinas">4. Rotinas com temporizador</h2>
+<p>As tarefas podem estar agrupadas em rotinas: <strong>🌅 Manhã</strong>, <strong>📚 Tarde</strong> (depois da escola) e <strong>🌙 Noite</strong>. Ao tocar no botão da rotina, a app mostra <strong>uma tarefa de cada vez</strong>, com um temporizador e os passos da tarefa.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/05-rotina-tarefa.png" alt="Rotina com temporizador"><figcaption>Uma tarefa de cada vez, com temporizador</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/06-rotina-concluida.png" alt="Rotina concluída"><figcaption>Rotina concluída</figcaption></figure>
+</div>
+<ul>
+  <li><strong>✋ Feito!</strong> marca a tarefa e passa à seguinte.</li>
+  <li><strong>⏸ Pausa</strong> para o temporizador, e <strong>Saltar ›</strong> deixa a tarefa para depois.</li>
+  <li>No fim aparece «Rotina concluída!» e as tarefas ficam à espera de validação pelos pais.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="crianca-companheiro">5. O companheiro Faísca e os níveis</h2>
+<p>O <strong>Faísca</strong> é o companheiro da criança. Cresce com as tarefas <strong>feitas sozinho</strong>: começa como <em>Estrelinha</em> e passa a <em>Estrela</em>, <em>Estrela brilhante</em> e assim por diante. Em <strong>🎨 Acessórios e nome</strong>, a criança pode dar-lhe outro nome e vesti-lo. Cada medalha conquistada desbloqueia um acessório.</p>
+<p>Quando a criança atinge um nível na semana, a app festeja e lembra a recompensa combinada para esse nível.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/07-companheiro.png" alt="Companheiro"><figcaption>O teu companheiro: nome e acessórios</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/03-subir-nivel.png" alt="Subir de nível"><figcaption>Novo nível conquistado</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="horario">6. Horário escolar</h2>
+<p>No separador <strong>Horário</strong> regista-se o horário das aulas. Pode ser preenchido pela criança ou pelos pais. Há duas vistas: <strong>Dia</strong> e <strong>Semana</strong>.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/08-horario-dia.png" alt="Horário do dia"><figcaption>Vista Dia</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/18-horario-semana.png" alt="Horário da semana"><figcaption>Vista Semana</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/17-horario-nova-aula.png" alt="Nova aula"><figcaption>+ Aula</figcaption></figure>
+</div>
+<ul>
+  <li><strong>+ Aula</strong>: escolha o dia, a disciplina, a hora de início e de fim e, se quiser, a sala (basta o número). A app avisa se a aula se sobrepuser a outra.</li>
+  <li>Toque numa aula para a alterar.</li>
+  <li><strong>Copiar este dia para…</strong> copia um dia inteiro para outro dia, o que poupa tempo quando os dias se repetem.</li>
+  <li>O ecrã Hoje mostra as aulas de hoje e as de amanhã («🎒 Amanhã»), para ajudar a preparar a mochila.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="agenda">7. Agenda escolar</h2>
+<p>Na <strong>Agenda</strong> ficam os trabalhos de casa (TPC), os trabalhos, os testes e as fichas. Há três vistas: <strong>Lista</strong>, <strong>Semana</strong> e <strong>Mês</strong>.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/09-crianca-agenda.png" alt="Agenda lista"><figcaption>Lista: testes e TPC</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/14-agenda-semana.png" alt="Agenda semana"><figcaption>Vista Semana</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/15-agenda-mes.png" alt="Agenda mês"><figcaption>Vista Mês, com cores por tipo</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/16-agenda-registar.png" alt="Registar na agenda"><figcaption>+ Registar</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/09b-rotina-5-minutos.png" alt="Rotina de 5 minutos"><figcaption>📚 Rotina de 5 minutos</figcaption></figure>
+</div>
+<ul>
+  <li><strong>+ Registar</strong>: escolha o tipo (📝 TPC, 📂 Trabalho, 🧪 Teste, 📄 Ficha), a disciplina, o que é para fazer e a data de entrega.</li>
+  <li>Nos testes e fichas aparece também <strong>quando começar a estudar</strong>, e a criança marca <em>Já estudei</em>.</li>
+  <li>Os TPC e trabalhos mostram <em>Por fazer</em> até serem feitos.</li>
+  <li><strong>📚 Rotina de 5 minutos</strong>: uma lista de 5 passos para organizar a escola todos os dias (consultar o caderno diário e a plataforma, confirmar os TPC, atualizar o calendário de testes, planear o estudo e preparar o material). No fim, a criança toca em <em>Concluí! ✋</em>.</li>
+  <li>Na vista Mês, as cores distinguem testes/fichas, TPC/trabalhos e dias de começar a estudar.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="crianca-premios">8. Prémios, mealheiro e medalhas</h2>
+<p>O separador <strong>Prémios</strong> mostra:</p>
+<ul>
+  <li><strong>O meu mealheiro</strong>: as estrelas disponíveis para gastar, e o total ganho desde o início;</li>
+  <li><strong>As minhas medalhas</strong>: 12 medalhas de autonomia (só contam as tarefas feitas sem lembretes), com o progresso de cada uma;</li>
+  <li><strong>🔥 Sequências</strong>: as tarefas feitas sozinho vários dias seguidos;</li>
+  <li>a lista de <strong>prémios</strong>, com o custo em estrelas e quanto falta.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/10-crianca-premios.png" alt="Mealheiro e medalhas"><figcaption>Mealheiro, medalhas e sequências</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/19-crianca-premios-lista.png" alt="Lista de prémios"><figcaption>Prémios: «Pedir aos pais»</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/20-premio-pedido.png" alt="Pedido enviado"><figcaption>Pedido enviado ⏳</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/20b-premio-aprovado-crianca.png" alt="Prémio aprovado"><figcaption>Os pais aprovaram</figcaption></figure>
+</div>
+<ul>
+  <li>Quando há estrelas suficientes aparece <strong>Pedir aos pais</strong>. O pedido fica pendente até os pais o aprovarem.</li>
+  <li><strong>🎯 Tornar objetivo</strong> escolhe o prémio que aparece em destaque no ecrã Hoje, com a barra de progresso.</li>
+  <li>Os prémios podem <em>gastar estrelas</em> (saem do mealheiro) ou ser um <em>marco</em> (conquistado ao atingir um total de estrelas, sem as gastar).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="combinados">9. Combinados: acordo, ecrãs e estrelas</h2>
+<p>Em <strong>Combinados</strong>, a criança consulta as regras da família:</p>
+<ul>
+  <li><strong>🤝 Acordo</strong>: o «Acordo de responsabilidade», com os compromissos na escola, em casa e na organização pessoal, e também os compromissos dos pais;</li>
+  <li><strong>📱 Ecrãs</strong>: as regras para telemóvel, consola e videojogos;</li>
+  <li><strong>⭐ Estrelas</strong>: como se ganham estrelas.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/11-crianca-combinados.png" alt="Acordo"><figcaption>O meu acordo de responsabilidade</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/12-crianca-ecras.png" alt="Regras de ecrãs"><figcaption>Regras dos ecrãs</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/13-crianca-estrelas.png" alt="Como se ganham estrelas"><figcaption>Como se ganham estrelas</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pais-validar">10. Área dos pais — Validar</h2>
+<p>A área dos pais tem cinco separadores: <strong>Validar</strong>, <strong>Semana</strong>, <strong>Agenda</strong>, <strong>Prémios</strong> e <strong>Combinados</strong>. No topo ficam o 📍 (localização, <span class="plus">Família+</span>), <strong>Perfis</strong> e o menu <strong>⋮</strong>.</p>
+<p>Em <strong>Validar</strong> avalia-se cada tarefa do dia:</p>
+<ul>
+  <li><strong>⭐ Sozinho</strong>: a criança fez sem ajuda e ganha as estrelas da tarefa;</li>
+  <li><strong>🔁 Lembretes</strong>: fez, mas foi preciso lembrar, por isso não ganha estrela;</li>
+  <li><strong>✖ Não fez</strong>: não ganha estrela.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/21-pais-validar.png" alt="Validar"><figcaption>Validar o dia</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/22-pais-validar-marcado.png" alt="Tarefas validadas"><figcaption>Tarefas avaliadas</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/23-pais-elogio.png" alt="Elogio"><figcaption>👏 Enviar um elogio</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Validar as N marcadas como ⭐ feito sozinho</strong> aceita de uma vez tudo o que a criança marcou.</li>
+  <li><strong>‹ Anterior</strong> volta aos dias anteriores. A validação está aberta para os <strong>últimos 2 dias</strong>.</li>
+  <li><strong>Dia não aplicável</strong> (doença, férias, feriado…): o dia não conta para a semana.</li>
+  <li><strong>👏 Enviar um elogio</strong>: escolha uma frase sugerida ou escreva a sua. Aparece no ecrã da criança, que pode responder «Obrigada! ❤️».</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="pais-semana">11. Semana e Revisão de domingo</h2>
+<p>O separador <strong>Semana</strong> mostra as estrelas da semana, o nível atingido, as medalhas da criança e o acesso às <strong>📈 Estatísticas</strong> <span class="plus">Família+</span>.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/24-pais-semana.png" alt="Semana"><figcaption>Resumo da semana</figcaption></figure>
+</div>
+<h3>Revisão de domingo</h3>
+<p>Uma conversa em família, guiada pela app, em 6 passos:</p>
+<ol class="passos">
+  <li><strong>A tua opinião</strong>: antes de ver o resultado, a criança avalia a semana (★) e diz como se sentiu.</li>
+  <li><strong>Resumo</strong>: as estrelas, o nível, a comparação com a semana anterior e o resultado por categoria. A app compara a avaliação da criança com o resultado real.</li>
+  <li><strong>Conquista</strong>: a celebração do nível e a recompensa combinada.</li>
+  <li><strong>Conversa</strong>: a criança e os pais respondem «O que correu bem?» e «O que pode melhorar?».</li>
+  <li><strong>Os pais cumpriram?</strong>: a criança avalia os compromissos dos pais no acordo.</li>
+  <li><strong>Fechar a semana</strong>: combinam um desafio para a semana seguinte, que aparece no ecrã inicial da criança.</li>
+</ol>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/26-revisao-domingo.png" alt="Revisão passo 1"><figcaption>1. A tua opinião</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/27-revisao-resumo.png" alt="Revisão passo 2"><figcaption>2. Resumo</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/28-revisao-passo3.png" alt="Revisão passo 3"><figcaption>3. Conquista</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/29-revisao-passo4.png" alt="Revisão passo 4"><figcaption>4. Conversa</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/30-revisao-passo5.png" alt="Revisão passo 5"><figcaption>5. Os pais cumpriram?</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/31-revisao-passo6.png" alt="Revisão passo 6"><figcaption>6. Fechar a semana</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pais-premios">12. Agenda e prémios na área dos pais</h2>
+<p>A <strong>Agenda</strong> dos pais é a mesma da criança, com atalhos para <strong>Disciplinas</strong> (juntar ou retirar disciplinas da lista) e <strong>🏫 Horário</strong>.</p>
+<p>Em <strong>Prémios</strong>, os pais veem o mealheiro da criança, respondem aos <strong>pedidos</strong> e gerem a lista de prémios.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/32-pais-agenda.png" alt="Agenda dos pais"><figcaption>Agenda dos pais</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/33-pais-premios.png" alt="Pedidos de prémio"><figcaption>Pedido: Aprovar ou Recusar</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/33b-pais-premio-aprovado.png" alt="Prémio aprovado"><figcaption>Aprovado — por usufruir</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/34-pais-novo-premio.png" alt="Novo prémio"><figcaption>+ Adicionar prémio</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Aprovar</strong> ou <strong>Recusar</strong> um pedido. Depois de aprovado, marque <strong>Usufruído ✓</strong> quando o prémio acontecer.</li>
+  <li><strong>+ Adicionar</strong>: nome, emoji, custo em estrelas e tipo (<em>Gasta estrelas</em> ou <em>Marco (total)</em>).</li>
+  <li><strong>Remover</strong> tira um prémio da lista.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="pais-combinados">13. Gerir os combinados e assinar o acordo</h2>
+<p>Em <strong>Combinados</strong>, os pais podem:</p>
+<ul>
+  <li><strong>Editar texto</strong> e <strong>Editar frase</strong> do acordo (o acordo mostra a versão e a data);</li>
+  <li><strong>📄 Exportar PDF</strong> do acordo, para imprimir;</li>
+  <li><strong>Assinar</strong>: a criança, a mãe e o pai assinam com o dedo. Com <strong>+ Outra pessoa assina</strong> pode assinar mais alguém;</li>
+  <li>em <strong>⭐ Estrelas</strong>, escolher se <em>«Feito com lembretes» ganha estrela</em> e se <em>«Não fez» retira 1 estrela</em>;</li>
+  <li>em <strong>⚖️ Consequências</strong> <span class="plus">Família+</span>, gerir o catálogo de consequências e registar ocorrências.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/35-pais-combinados.png" alt="Acordo pais"><figcaption>Acordo: editar e exportar</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/37-acordo-assinar.png" alt="Assinar"><figcaption>Assinar com o dedo</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/36-acordo-assinatura.png" alt="Assinaturas"><figcaption>Assinaturas</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/38-pais-estrelas-regras.png" alt="Regras das estrelas"><figcaption>Regras das estrelas</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="pais-config">14. Menu dos pais: crianças, tarefas e definições</h2>
+<p>O menu <strong>⋮</strong> reúne a configuração. As opções com ✨ são da <span class="plus">Família+</span>.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/50-pais-menu.png" alt="Menu dos pais"><figcaption>Menu ⋮</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/51-editar-crianca.png" alt="Editar criança"><figcaption>Editar a criança e o PIN</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/53-tarefas-rotinas.png" alt="Tarefas e rotinas"><figcaption>Tarefas e rotinas</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/54-editar-tarefa.png" alt="Alterar tarefa"><figcaption>Alterar tarefa</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/55-editar-tarefa-passos.png" alt="Passos da tarefa"><figcaption>Rotina, minutos e passos</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/56-plus-notificacoes.png" alt="Notificações"><figcaption>Notificações</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/57-conta-privacidade.png" alt="Conta e privacidade"><figcaption>Conta e privacidade</figcaption></figure>
+</div>
+<h3>Editar [criança]</h3>
+<p>Nome, menino ou menina (muda os textos da app), avatar e <strong>PIN novo</strong>, quando a criança se esquece do PIN.</p>
+<h3>Tarefas e rotinas</h3>
+<ul>
+  <li><strong>+ Nova tarefa</strong> ou ✏️ para alterar uma tarefa: nome, categoria, dias da semana, estrelas (1 a 3), rotina (Manhã, Tarde ou Noite), minutos do temporizador e <strong>passos</strong>.</li>
+  <li><strong>Desativar esta tarefa</strong>: deixa de aparecer, mas o histórico fica guardado.</li>
+  <li>As alterações só valem daqui para a frente. As estrelas já validadas não mudam.</li>
+</ul>
+<h3>Notificações</h3>
+<ul>
+  <li><strong>🧒 Lembretes para a criança</strong>: rotina escolar, mochila, início do estudo para um teste e entregas do dia seguinte. O lembrete de uma tarefa desliga-se sozinho quando a criança a cumpre 2 semanas seguidas sem ajuda.</li>
+  <li><strong>👪 Avisos para os pais</strong> <span class="plus">Família+</span>.</li>
+  <li><strong>🌙 Não incomodar</strong>: período sem avisos (ex.: 22:00–08:00).</li>
+</ul>
+<h3>Conta e privacidade</h3>
+<p>Explica que dados são guardados e onde. Permite também mudar o PIN dos pais, indicar que <em>este telemóvel é usado pela criança</em>, terminar a sessão e <strong>apagar a conta e os dados</strong>.</p>
+
+<!-- ============================================================ -->
+<h2 id="familia-mais">15. Família+: o que inclui</h2>
+<p>O essencial da app é <strong>grátis para sempre</strong>: tarefas, estrelas, níveis, prémios, acordo, agenda e horário, com dois adultos sincronizados. A <strong>Família+</strong> junta ferramentas extra e pode ser experimentada <strong>14 dias grátis</strong>. Vale para a família inteira: basta um adulto subscrever para ficar ativa em todos os telemóveis da família (pais e criança).</p>
+
+<table>
+  <thead><tr><th>Funcionalidade</th><th style="width:110px">Grátis</th><th style="width:110px">Família+</th></tr></thead>
+  <tbody>
+    <tr><td>Tarefas, rotinas com temporizador e passos</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Validação pelos pais, estrelas, níveis semanais e medalhas</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Companheiro Faísca e acessórios</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Prémios, mealheiro e pedidos de prémio</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Acordo de responsabilidade, regras dos ecrãs e assinaturas</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Agenda escolar e horário</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Revisão de domingo e elogios</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Lembretes para a criança</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td>Dois adultos sincronizados</td><td class="sim">✔</td><td class="sim">✔</td></tr>
+    <tr><td><strong>👨‍👩‍👧‍👦 Várias crianças</strong>: cada uma com as suas tarefas, níveis, prémios e acordo</td><td class="nao">1 criança</td><td class="sim">✔</td></tr>
+    <tr><td><strong>📍 Localização</strong>: onde está a criança agora e o percurso dos últimos 7 dias</td><td class="nao">—</td><td class="sim">✔</td></tr>
+    <tr><td><strong>📈 Estatísticas e relatórios</strong>: evolução por semana, mês e 12 semanas, autonomia, tarefas mais difíceis e relatório em PDF</td><td class="nao">—</td><td class="sim">✔</td></tr>
+    <tr><td><strong>⚖️ Consequências e padrões</strong>: catálogo de consequências combinadas, registo de ocorrências e padrões</td><td class="nao">—</td><td class="sim">✔</td></tr>
+    <tr><td><strong>🔔 Avisos aos pais</strong>: tarefas por validar, revisão de domingo, pedidos de prémio e testes registados em cima da hora</td><td class="nao">—</td><td class="sim">✔</td></tr>
+    <tr><td><strong>📷 Foto como prova</strong>: a criança junta uma foto à tarefa; fica só na família e é apagada ao fim de 7 dias</td><td class="nao">—</td><td class="sim">✔</td></tr>
+  </tbody>
+</table>
+
+<p>Sem a subscrição, estas opções aparecem com ✨ no menu e, ao abri-las, a app explica o que incluem e mostra <strong>Ver a Família+ ✨</strong>.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/40-familia-mais.png" alt="Ecrã Família+"><figcaption>Ecrã Família+</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/49-plus-bloqueado.png" alt="Funcionalidade bloqueada"><figcaption>Sem subscrição: «Ver a Família+ ✨»</figcaption></figure>
+</div>
+
+<h3>📈 Estatísticas e relatórios <span class="plus">Família+</span></h3>
+<p>Na área dos pais, em <em>Semana › 📈 Estatísticas › Abrir</em> ou em <em>⋮ › Estatísticas e relatórios</em>. Vistas <strong>Semana</strong>, <strong>Mês</strong> e <strong>12 semanas</strong>, com:</p>
+<ul>
+  <li>as estrelas ganhas face às possíveis e a percentagem de <strong>autonomia</strong> (feito sozinho face a feito com lembretes);</li>
+  <li>as estrelas por dia, a autonomia ao longo do tempo e o resultado por categoria;</li>
+  <li>as tarefas mais difíceis;</li>
+  <li><strong>📄 Exportar relatório em PDF</strong>, para partilhar ou imprimir (há um exemplo em <a href="exemplo-relatorio-sofia.pdf">exemplo-relatorio-sofia.pdf</a>).</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/42-plus-estatisticas.png" alt="Estatísticas"><figcaption>Estatísticas da semana</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/43-plus-estatisticas-detalhe.png" alt="Detalhe estatísticas"><figcaption>Por categoria e relatório PDF</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/44-plus-relatorio-partilhar.png" alt="Partilhar relatório"><figcaption>Partilhar o relatório</figcaption></figure>
+</div>
+
+<h3>⚖️ Consequências e padrões <span class="plus">Família+</span></h3>
+<p>Em <em>Combinados › ⚖️ Consequências</em>. A app começa por lembrar alguns princípios importantes (ex.: não retirar estrelas já conquistadas, dar oportunidade de reparar o erro). Depois permite:</p>
+<ul>
+  <li>ter um <strong>catálogo de consequências combinadas</strong>, em que cada situação tem a sua consequência (<strong>+ Nova</strong> para acrescentar);</li>
+  <li><strong>+ Registar</strong> uma ocorrência e marcá-la depois como <strong>Cumprida</strong> (ou <strong>Apagar</strong>);</li>
+  <li>ver os padrões: quantas vezes cada situação aconteceu nos últimos 30 dias. Só os pais veem este registo.</li>
+</ul>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/45-plus-consequencias.png" alt="Consequências"><figcaption>Princípios e catálogo</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/46-plus-ocorrencia.png" alt="Registar ocorrência"><figcaption>Registar ocorrência</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="prints/47-plus-ocorrencias-registo.png" alt="Registo de ocorrências"><figcaption>Últimos 30 dias</figcaption></figure>
+</div>
+
+<h3>👨‍👩‍👧‍👦 Várias crianças <span class="plus">Família+</span></h3>
+<p>Em <em>⋮ › Adicionar criança</em>. Cada criança tem o seu perfil e o seu PIN, e as suas tarefas, níveis, prémios e acordo. A idade escolhida (4–6, 7–9, 10–13 ou 14–17 anos) define as sugestões iniciais.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/52-plus-adicionar-crianca.png" alt="Adicionar criança"><figcaption>Mais uma criança</figcaption></figure>
+</div>
+
+<h3>📷 Foto como prova <span class="plus">Família+</span></h3>
+<p>Na lista de tarefas, a criança toca em <strong>📷 Juntar uma foto</strong> (ex.: o quarto arrumado), e a foto fica junto da tarefa para os pais. As fotos ficam só na família e são apagadas automaticamente ao fim de 7 dias.</p>
+<div class="galeria">
+  <figure><img loading="lazy" decoding="async" src="prints/48-plus-foto-botao.png" alt="Juntar uma foto"><figcaption>📷 Juntar uma foto</figcaption></figure>
+</div>
+
+<h3>🔔 Avisos aos pais <span class="plus">Família+</span></h3>
+<p>Em <em>⋮ › Notificações › 👪 Avisos para os pais</em>. O telemóvel dos pais avisa quando há tarefas por validar ao fim do dia, quando é dia de revisão de domingo, quando chega um pedido de prémio e quando um teste é registado em cima da hora.</p>
+
+<h3>📍 Localização <span class="plus">Família+</span></h3>
+<p>No botão 📍 da área dos pais. Mostra onde está o telemóvel da criança agora e o percurso dos últimos 7 dias.</p>
+<ul>
+  <li>A partilha liga-se <strong>no telemóvel da criança</strong>, na secção «Este telemóvel» do ecrã Localização. A app explica primeiro o que vai ser partilhado e só depois pede as autorizações do Android.</li>
+  <li>Enquanto a partilha estiver ligada, o telemóvel da criança mostra uma notificação fixa.</li>
+  <li>Só são guardados a última posição e o percurso dos últimos 7 dias. O resto é apagado automaticamente, e a última posição é apagada quando a partilha é desligada.</li>
+  <li>Precisa de uma conta da família na nuvem (não funciona no modo local).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="videos">16. Vídeos de demonstração</h2>
+<div class="videos">
+  <figure>
+    <video src="videos/video1-crianca-rotina.mp4" controls preload="metadata"></video>
+    <figcaption><strong>Vídeo 1 — A criança faz a rotina da noite</strong><br>Abrir a rotina, marcar os passos, «✋ Feito!», rotina concluída e espreitar os prémios.</figcaption>
+  </figure>
+  <figure>
+    <video src="videos/video2-pais-validar.mp4" controls preload="metadata"></video>
+    <figcaption><strong>Vídeo 2 — Os pais validam o dia</strong><br>Validar o que a criança marcou, avaliar outras tarefas, enviar um elogio e ver a semana e os prémios.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="perguntas">17. Perguntas frequentes</h2>
+<h3>A criança esqueceu-se do PIN. E agora?</h3>
+<p>Na área dos pais: <em>⋮ › Editar [nome] › PIN novo</em>. Não é preciso saber o PIN antigo.</p>
+<h3>Esqueci-me de validar um dia.</h3>
+<p>Em <em>Validar</em>, use <strong>‹ Anterior</strong>. É possível validar os últimos 2 dias.</p>
+<h3>A criança esteve doente. O dia conta?</h3>
+<p>Ative <strong>Dia não aplicável</strong> nesse dia, e as tarefas desse dia deixam de contar para a semana.</p>
+<h3>Porque é que uma tarefa feita não deu estrela?</h3>
+<p>Porque foi validada como <em>🔁 Lembretes</em>. Se preferir que conte, ative <em>Combinados › Estrelas › Feito com lembretes ganha estrela</em>.</p>
+<h3>Mudei uma tarefa. As estrelas antigas mudam?</h3>
+<p>Não. As alterações valem daqui para a frente, e o histórico fica como estava.</p>
+<h3>A Família+ tem de ser comprada em cada telemóvel?</h3>
+<p>Não. Basta um adulto subscrever e fica ativa para toda a família. Noutro telemóvel, use <em>Família+ › Já subscrevi noutro telemóvel — restaurar</em>.</p>
+
+<footer>Conquistas em Família · Manual de utilizador · Imagens de uma família de demonstração (nomes inventados).<br><a href="../">Página da app</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="mailto:cyberkit@gmail.com">cyberkit@gmail.com</a></footer>
+</main>
+</body>
+</html>
